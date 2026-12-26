@@ -15,8 +15,9 @@ input[type=search]{flex:1;min-width:160px;background:none;border:0;border-bottom
 h2{display:flex;justify-content:space-between;font-size:15px;margin:40px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
 h2 small{font-weight:400;color:var(--soft)}
 .topic{border-bottom:1px solid var(--line)}.head{display:flex;gap:16px;align-items:flex-start;padding:14px 0}
-input[type=checkbox]{appearance:none;flex:none;width:18px;height:18px;margin:3px 0 0;border:1.5px solid var(--soft);border-radius:50%;cursor:pointer}
-input[type=checkbox]:checked{background:var(--ink);border-color:var(--ink)}
+input[type=checkbox]{appearance:none;flex:none;width:18px;height:18px;margin:3px 0 0;border:1.5px solid var(--acc);border-radius:50%;cursor:pointer}
+input[type=checkbox]:checked{background:var(--ink);position:relative}
+input[type=checkbox]:checked::after{content:"";position:absolute;left:32%;top:14%;width:26%;height:52%;border:solid var(--acc);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .info{flex:1;min-width:0;text-align:left;border:0;padding:0;color:var(--ink)}.info strong{display:block;font-weight:600}.info small{color:var(--soft);font-size:13px}
 .done .info strong{color:var(--soft);font-weight:500}
 .count{color:var(--soft);font-size:13px;white-space:nowrap}
@@ -63,7 +64,7 @@ function render(){
 }
 $("q").oninput=render;
 document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));render()});
-$("exp").onclick=()=>{const a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(st)],{type:"application/json"})),download:"dsa-progress.json"});a.click();URL.revokeObjectURL(a.href)};
-$("imp").onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text());if(!v.t||!v.p)throw 0;st={t:v.t,p:v.p};save();render()}catch(x){alert("That is not a progress file.")}e.target.value=""};
+$("exp").onclick=()=>{const a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(st)],{type:"application/json"})),download:"dsa-progress.json"});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$("imp").onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text());if(!v.t||!v.p)throw 0;st={t:v.t,p:v.p};save();render();alert("Imported. Topics done: "+T.filter(isDone).length+", problems solved: "+[...all].filter(k=>st.p[k]).length)}catch(x){alert("That is not a progress file.")}e.target.value=""};
 render();
 </script></body></html>
